@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary-50: #f0f7ff;
+    --color-primary-100: #e0effe;
+    --color-primary-200: #bae0fd;
+    --color-primary-300: #7cc9fc;
+    --color-primary-400: #38adf8;
+    --color-primary-500: #0e95e9;
+    --color-primary-600: #0274c7;
+    --color-primary-700: #0359a1;
+    --color-primary-800: #074985;
+    --color-primary-900: #0c3a6e;
+    --color-primary-950: #0a2d3d;
+
+    /* Custom Theme Tokens */
+    --color-edu-dark: #0f172a;
+    --color-edu-navy: #1e293b;
+    --color-edu-accent: #f59e0b; /* Amber/Gold */
+    --color-edu-emerald: #10b981;
+    --color-edu-sky: #0ea5e9;
+    --color-edu-card: #ffffff;
+    --color-edu-bg: #f8fafc;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-slate-200 rounded-2xl shadow-sm;
+  }
+  
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-4 rounded-xl transition-all active:scale-95 shadow-md hover:shadow-lg disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .input-field {
+    @apply w-full bg-white border border-slate-200 rounded-xl px-4 py-2.5 outline-none focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all font-medium text-slate-700;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
